@@ -1,0 +1,71 @@
+<div class="particles-container" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
+  <svg class="particles-canvas" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <!-- Particles -->
+    @for (particle of particles; track particle.id) {
+      <g
+        [attr.transform]="'translate(' + particle.x + ',' + particle.y + ') rotate(' + particle.rotation + ', 0, 0) scale(' + (particle.size / 100) + ')'">
+        <path
+          [attr.d]="getShapePath(particle.shape)"
+          [attr.fill]="particle.color"
+          [attr.opacity]="particle.opacity * 0.8"
+          class="particle"
+          transform="translate(-50, -50)" />
+      </g>
+    }
+
+    <!-- Nucleons -->
+    @for (nucleon of nucleons; track nucleon.id) {
+      <g [attr.transform]="'translate(' + nucleon.x + ',' + nucleon.y + ')'" [attr.opacity]="nucleon.opacity">
+        <!-- Circle -->
+        <circle
+          cx="0"
+          cy="0"
+          r="2"
+          [attr.fill]="nucleon.type === 'proton' ? '#ff3366' : '#33ff66'"
+          class="nucleon" />
+
+        <!-- Plus sign for protons -->
+        @if (nucleon.type === 'proton') {
+          <g class="plus-sign">
+            <line x1="-1" y1="0" x2="1" y2="0" stroke="white" stroke-width="0.3" />
+            <line x1="0" y1="-1" x2="0" y2="1" stroke="white" stroke-width="0.3" />
+          </g>
+        }
+
+        <!-- N for neutrons -->
+        @if (nucleon.type === 'neutron') {
+          <text
+            x="0"
+            y="0"
+            text-anchor="middle"
+            dominant-baseline="central"
+            fill="white"
+            font-size="1.5"
+            font-weight="bold"
+            font-family="Arial, sans-serif"
+            class="neutron-label">
+            N
+          </text>
+        }
+      </g>
+    }
+
+    <!-- Text Annotations -->
+    @for (annotation of textAnnotations; track annotation.id) {
+      <text
+        [attr.x]="annotation.x"
+        [attr.y]="annotation.y"
+        [attr.text-anchor]="annotation.align"
+        [attr.opacity]="annotation.opacity"
+        [attr.fill]="annotation.color"
+        font-size="2.5"
+        font-weight="bold"
+        class="text-annotation">
+        @for (line of annotation.text.split('\n'); track $index) {
+          <tspan [attr.x]="annotation.x" [attr.dy]="$index === 0 ? 0 : 3">{{ line }}</tspan>
+        }
+      </text>
+    }
+  </svg>
+</div>
+

@@ -1,0 +1,31 @@
+.particles-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #2a1a4e 100%);
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.particles-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.particle-shape {
+  filter: drop-shadow(0 0 8px currentColor);
+  transition: opacity 0.3s ease;
+  mix-blend-mode: screen;
+}
+
+.text-box-content {
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(0 0 8px currentColor);
+}
+

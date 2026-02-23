@@ -1,0 +1,23 @@
+<div class="event-container">
+  <canvas #canvas class="expansion-canvas"></canvas>
+
+  @if (textStage() > 0) {
+    <div class="text-overlay">
+      @if (textStage() === 1) {
+        <div class="text-content fade-in">
+          <p class="main-text">The universe comes into existence and begins rapidly expanding!</p>
+          <div class="arrow-container" (click)="advanceText()">
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      }
+
+      @if (textStage() === 2) {
+        <div class="text-content fade-in">
+          <p class="main-text">It is too hot for anything to form. The universe has no particles and is dominated by quantum fields.</p>
+          <p class="hint-text">Use the Next button to continue →</p>
+        </div>
+      }
+    </div>
+  }
+</div>

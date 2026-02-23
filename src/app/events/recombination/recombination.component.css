@@ -1,0 +1,43 @@
+.recombination-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #2a1a4e 100%);
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.recombination-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.electron {
+  filter: drop-shadow(0 0 3px #3399ff);
+  will-change: transform;
+}
+
+.electron-symbol {
+  filter: drop-shadow(0 0 1px white);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atom-nucleon {
+  filter: drop-shadow(0 0 10px currentColor);
+  will-change: transform;
+}
+
+.nucleon-symbol {
+  filter: drop-shadow(0 0 2px white);
+  pointer-events: none;
+  user-select: none;
+}
+

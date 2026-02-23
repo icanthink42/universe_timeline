@@ -1,0 +1,68 @@
+.nucleosynthesis-container {
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1a3e 50%, #2a1a4e 100%);
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+.nucleosynthesis-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.nucleon {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.nucleon-label {
+  filter: drop-shadow(0 0 2px white);
+  pointer-events: none;
+  user-select: none;
+}
+
+.atom-nucleon {
+  filter: drop-shadow(0 0 10px currentColor);
+}
+
+.atom-plus-sign {
+  filter: drop-shadow(0 0 2px white);
+}
+
+.atom-neutron-label {
+  filter: drop-shadow(0 0 2px white);
+  pointer-events: none;
+  user-select: none;
+}
+
+.text-annotation {
+  filter: drop-shadow(0 0 4px currentColor);
+  pointer-events: none;
+  user-select: none;
+  will-change: opacity;
+  transition: opacity 0.05s linear;
+}
+
+.arrow-clickable {
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.arrow-indicator {
+  filter: drop-shadow(0 0 6px currentColor);
+  will-change: opacity;
+  transition: filter 0.2s, opacity 0.05s linear;
+}
+
+.arrow-clickable:hover .arrow-indicator {
+  filter: drop-shadow(0 0 12px currentColor);
+}
+

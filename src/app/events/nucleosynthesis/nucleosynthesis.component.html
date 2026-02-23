@@ -1,0 +1,101 @@
+<div class="nucleosynthesis-container" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
+  <svg class="nucleosynthesis-canvas" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <!-- Unformed Nucleons -->
+    @for (nucleon of getUnformedNucleons(); track nucleon.id) {
+      <g [attr.opacity]="nucleon.opacity">
+        <circle
+          [attr.cx]="nucleon.x"
+          [attr.cy]="nucleon.y"
+          r="2"
+          [attr.fill]="nucleon.type === 'proton' ? '#ff3366' : '#33ff66'"
+          class="nucleon" />
+
+        @if (nucleon.type === 'proton') {
+          <g [attr.transform]="'translate(' + nucleon.x + ',' + nucleon.y + ')'">
+            <line x1="-1" y1="0" x2="1" y2="0" stroke="white" stroke-width="0.3" />
+            <line x1="0" y1="-1" x2="0" y2="1" stroke="white" stroke-width="0.3" />
+          </g>
+        }
+
+        @if (nucleon.type === 'neutron') {
+          <text
+            [attr.x]="nucleon.x"
+            [attr.y]="nucleon.y"
+            text-anchor="middle"
+            dominant-baseline="central"
+            fill="white"
+            font-size="1.5"
+            font-weight="bold"
+            class="nucleon-label">
+            N
+          </text>
+        }
+      </g>
+    }
+
+    <!-- Formed Atoms (as grouped nucleons) -->
+    @for (nucleon of getFormedNucleons(); track nucleon.id) {
+      <g [attr.opacity]="nucleon.opacity"
+         [attr.transform]="'translate(' + (nucleon.x + (nucleon.offsetX || 0)) + ',' + (nucleon.y + (nucleon.offsetY || 0)) + ')'">
+        <circle
+          cx="0"
+          cy="0"
+          r="2"
+          [attr.fill]="nucleon.type === 'proton' ? '#ff3366' : '#33ff66'"
+          class="atom-nucleon" />
+
+        @if (nucleon.type === 'proton') {
+          <g class="atom-plus-sign">
+            <line x1="-1" y1="0" x2="1" y2="0" stroke="white" stroke-width="0.3" />
+            <line x1="0" y1="-1" x2="0" y2="1" stroke="white" stroke-width="0.3" />
+          </g>
+        }
+
+        @if (nucleon.type === 'neutron') {
+          <text
+            x="0"
+            y="0"
+            text-anchor="middle"
+            dominant-baseline="central"
+            fill="white"
+            font-size="1.5"
+            font-weight="bold"
+            class="atom-neutron-label">
+            N
+          </text>
+        }
+      </g>
+    }
+
+    <!-- Text Annotations -->
+    @for (annotation of textAnnotations; track annotation.id) {
+      <text
+        [attr.x]="annotation.x"
+        [attr.y]="annotation.y"
+        [attr.text-anchor]="annotation.align"
+        [attr.opacity]="annotation.opacity"
+        [attr.fill]="annotation.color"
+        font-size="2.5"
+        font-weight="bold"
+        class="text-annotation">
+        @for (line of annotation.text.split('\n'); track $index) {
+          <tspan [attr.x]="annotation.x" [attr.dy]="$index === 0 ? 0 : 3">{{ line }}</tspan>
+        }
+      </text>
+    }
+
+    <!-- Arrow Indicators -->
+    @for (arrow of arrowIndicators; track arrow.id) {
+      <g [attr.transform]="'translate(' + arrow.x + ',' + arrow.y + ') rotate(90)'"
+         [attr.opacity]="arrow.opacity"
+         (click)="arrow.clickable ? onArrowClick() : null"
+         [class.arrow-clickable]="arrow.clickable">
+        <path
+          d="M 0,-2 L -2,0 L -0.5,0 L -0.5,3 L 0.5,3 L 0.5,0 L 2,0 Z"
+          [attr.fill]="arrow.color"
+          class="arrow-indicator" />
+      </g>
+    }
+  </svg>
+</div>
+

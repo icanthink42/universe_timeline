@@ -1,0 +1,64 @@
+<div class="recombination-container" (mousemove)="onMouseMove($event)" (mouseleave)="onMouseLeave()">
+  <svg class="recombination-canvas" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
+    <!-- Electrons (background layer) -->
+    @for (electron of electrons; track electron.id) {
+      <g [attr.transform]="'translate(' + electron.x + ',' + electron.y + ')'" [attr.opacity]="electron.opacity">
+        <circle
+          cx="0"
+          cy="0"
+          r="0.5"
+          fill="#3399ff"
+          class="electron" />
+        <text
+          x="0"
+          y="0"
+          text-anchor="middle"
+          dominant-baseline="central"
+          fill="white"
+          font-size="0.6"
+          font-weight="bold"
+          class="electron-symbol">
+          -
+        </text>
+      </g>
+    }
+
+    <!-- Atoms (foreground layer) -->
+    @for (atom of atoms; track atom.id) {
+      <g [attr.transform]="'translate(' + atom.x + ',' + atom.y + ')'">
+        @for (nucleon of atom.nucleons; track nucleon.id) {
+          <g [attr.transform]="'translate(' + nucleon.offsetX + ',' + nucleon.offsetY + ')'">
+            <circle
+              cx="0"
+              cy="0"
+              r="2"
+              [attr.fill]="nucleon.type === 'proton' ? '#ff3366' : '#33ff66'"
+              class="atom-nucleon" />
+
+            @if (nucleon.type === 'proton') {
+              <g class="nucleon-symbol">
+                <line x1="-1" y1="0" x2="1" y2="0" stroke="white" stroke-width="0.3" />
+                <line x1="0" y1="-1" x2="0" y2="1" stroke="white" stroke-width="0.3" />
+              </g>
+            }
+
+            @if (nucleon.type === 'neutron') {
+              <text
+                x="0"
+                y="0"
+                text-anchor="middle"
+                dominant-baseline="central"
+                fill="white"
+                font-size="1.5"
+                font-weight="bold"
+                class="nucleon-symbol">
+                N
+              </text>
+            }
+          </g>
+        }
+      </g>
+    }
+  </svg>
+</div>
+

@@ -1,0 +1,68 @@
+<div class="timeline-container">
+  @if (events().length > 0) {
+    <!-- Fixed timeline bar at top -->
+    <div class="timeline-header">
+  <div class="timeline-bar">
+        <!-- Background gradient representing cosmic history -->
+        <div class="timeline-track"></div>
+
+        <!-- Progress indicator -->
+        <div class="timeline-progress" [style.width.%]="progress()"></div>
+
+        <!-- Event markers -->
+        @for (event of events(); track event.id; let i = $index) {
+      <div
+            class="event-marker"
+            [style.left.%]="getEventPosition(i)"
+            [style.background-color]="event.color"
+            [class.active]="i === currentEventIndex()"
+            [class.completed]="i < currentEventIndex()"
+            [class.debug-clickable]="debugMode"
+            (click)="jumpToEvent(i)"
+            [title]="debugMode ? 'Debug: Click to jump to ' + event.name : ''">
+            <span class="event-icon">{{ event.icon }}</span>
+      </div>
+    }
+  </div>
+
+      <!-- Current event info bar -->
+      <div class="event-info-bar">
+        <div class="event-info">
+          <span class="event-number">{{ currentEventIndex() + 1 }} / {{ events().length }}</span>
+          <span class="event-name">{{ currentEvent().icon }} {{ currentEvent().name }}</span>
+          <span
+            class="event-time"
+            (click)="toggleTimeDisplay(currentEventIndex())"
+            [title]="'Click to toggle between time from beginning and time ago'">
+            {{ formatTime(currentEvent().timeInSeconds, currentEvent().timeDisplayMode) }}
+          </span>
+        </div>
+
+        <div class="navigation-controls">
+          <button
+            class="nav-btn prev"
+            (click)="previousEvent()"
+            [disabled]="!canGoPrevious()">
+            ← Previous
+          </button>
+          <button
+            class="nav-btn next"
+            (click)="nextEvent()"
+            [disabled]="!canGoNext()">
+            Next →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event content area (no scrolling) -->
+    <div class="event-content-area">
+      <ng-container #eventContainer></ng-container>
+    </div>
+  } @else {
+    <div class="no-events">
+      <h2>No Events Added Yet</h2>
+      <p>Add events to the timeline to get started</p>
+    </div>
+  }
+</div>
